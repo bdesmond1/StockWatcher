@@ -30,8 +30,8 @@ export default function ChartStats({ points }) {
 
   return (
     <>
+      <Text style={styles.label}>Stats</Text>
       <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Stats</Text>
         <View style={styles.grid}>
           <Stat
             label="Period change"
@@ -54,8 +54,8 @@ export default function ChartStats({ points }) {
         </View>
       </View>
 
-      <View style={[styles.card, { borderColor: ratingColor }]}>
-        <Text style={styles.sectionTitle}>Chart signal</Text>
+      <Text style={styles.label}>Chart signal</Text>
+      <View style={styles.card}>
         <Text style={[styles.rating, { color: ratingColor }]}>{signal.label}</Text>
 
         {signal.reasons.map(r => (
@@ -83,19 +83,26 @@ export default function ChartStats({ points }) {
 }
 
 const styles = StyleSheet.create({
+  // Matches the original weather app: 16pt label above a #CCCCCC box
+  label: { fontSize: 16, marginBottom: 8 },
   card: {
-    marginBottom: 24,
+    marginBottom: 20,
     padding: 12,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.boxBorder,
   },
-  sectionTitle: { fontSize: 14, fontWeight: '600', marginBottom: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  stat: { width: '50%', paddingVertical: 6 },
-  statLabel: { fontSize: 12, color: colors.muted },
-  statValue: { fontSize: 16, fontWeight: '600', marginTop: 2 },
-  rating: { fontSize: 20, fontWeight: 'bold', marginBottom: 8 },
-  reason: { fontSize: 14, marginVertical: 3 },
-  disclaimer: { fontSize: 11, color: colors.muted, marginTop: 10 },
+  stat: { width: '50%', paddingVertical: 8 },
+  statLabel: { fontSize: 14, color: colors.muted },
+  statValue: { fontSize: 18, fontWeight: 'bold', marginTop: 2 },
+  rating: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginTop: 4,
+    marginBottom: 16,
+  },
+  reason: { fontSize: 16, marginVertical: 4 },
+  disclaimer: { fontSize: 13, color: colors.muted, marginTop: 12 },
 });

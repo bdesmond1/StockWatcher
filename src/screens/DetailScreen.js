@@ -124,8 +124,8 @@ export default function DetailScreen({ route, navigation }) {
         </>
       )}
 
+      <Text style={styles.label}>Last {points.length} trading days</Text>
       <View style={styles.chartCard}>
-        <Text style={styles.sectionTitle}>Last {points.length} trading days</Text>
         {chartError !== '' ? (
           <Text style={styles.error}>{chartError}</Text>
         ) : (
@@ -176,14 +176,14 @@ const styles = StyleSheet.create({
   change: { fontSize: 18, fontWeight: '600', marginTop: 2 },
   status: { fontSize: 12, color: colors.muted, marginTop: 6 },
   error: { color: colors.down, marginVertical: 8 },
+  label: { fontSize: 16, marginTop: 20, marginBottom: 8 },
   chartCard: {
-    marginVertical: 24,
     padding: 12,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.boxBorder,
+    marginBottom: 20,
   },
-  sectionTitle: { fontSize: 14, fontWeight: '600', marginBottom: 10 },
   button: {
     backgroundColor: colors.primary,
     padding: 16,

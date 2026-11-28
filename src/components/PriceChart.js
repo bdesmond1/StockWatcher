@@ -31,7 +31,7 @@ export default function PriceChart({ points }) {
         <LineChart
           data={data}
           width={chartWidth}
-          height={160}
+          height={180}
           spacing={chartWidth / (data.length - 1)}
           initialSpacing={0}
           endSpacing={0}
@@ -50,8 +50,8 @@ export default function PriceChart({ points }) {
           formatYLabel={label => (Number(label) + offset).toFixed(0)}
           yAxisTextStyle={styles.axisText}
           yAxisColor="transparent"
-          xAxisColor={colors.border}
-          rulesColor="#F0F0F0"
+          xAxisColor={colors.boxBorder}
+          rulesColor="#EEEEEE"
           disableScroll
         />
       )}
@@ -65,11 +65,11 @@ export default function PriceChart({ points }) {
 
 const styles = StyleSheet.create({
   empty: { color: colors.muted, textAlign: 'center', padding: 20 },
-  axisText: { fontSize: 11, color: colors.muted },
+  axisText: { fontSize: 13, color: colors.muted },
   dates: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingLeft: 44,
-    marginTop: 4,
+    marginTop: 8,
   },
 });

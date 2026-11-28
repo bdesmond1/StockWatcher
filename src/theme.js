@@ -4,6 +4,7 @@ export const colors = {
   down: '#D93B3B',
   muted: '#666666',
   border: '#DDDDDD',
+  boxBorder: '#CCCCCC', // bordered boxes, as in the original weather app
   background: '#FFFFFF',
   disabled: '#AAAAAA',
 };
