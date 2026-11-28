@@ -52,6 +52,30 @@ Run the tests with `npm test` and the linter with `npm run lint`.
 
 After you edit `.env`, restart Metro with `--reset-cache`, or the old value will stick around.
 
+### Android
+One-time setup on macOS:
+1. `brew install --cask zulu@17 android-studio`
+2. Open Android Studio, finish the setup wizard (it installs the SDK to `~/Library/Android/sdk`),
+   and create an emulator in **More Actions → Virtual Device Manager**
+3. Add to `~/.zshrc`, then open a new terminal (VS Code terminals too):
+   ```sh
+   export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
+   export ANDROID_HOME=$HOME/Library/Android/sdk
+   export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+   ```
+
+Start the emulator, then run `npm run android` with Metro running. The first build downloads
+the NDK (about 1 GB) and can sit at `0% CONFIGURING` for several minutes; later builds are faster.
+
+Troubleshooting:
+- **SDK location not found**: the terminal doesn't have `ANDROID_HOME`. Open a new one, or create
+  `android/local.properties` containing `sdk.dir=/Users/<you>/Library/Android/sdk` (gitignored).
+- **"projectDirectory ... does not exist" pointing at an old path**: the project folder was moved
+  and Gradle cached the old paths. Run `rm -rf android/build android/app/build android/.gradle`
+  and build again.
+- **Can't connect to the development server**: run `adb reverse tcp:8081 tcp:8081`, then press
+  **R** twice in the emulator.
+
 ## Rate limits
 A free key allows 25 requests a day and 5 a minute. Every response is saved with a timestamp
 and reused for 15 minutes (search results for 24 hours). If Alpha Vantage replies with a
