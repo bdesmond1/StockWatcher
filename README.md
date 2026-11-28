@@ -67,14 +67,6 @@ One-time setup on macOS:
 Start the emulator, then run `npm run android` with Metro running. The first build downloads
 the NDK (about 1 GB) and can sit at `0% CONFIGURING` for several minutes; later builds are faster.
 
-Troubleshooting:
-- **SDK location not found**: the terminal doesn't have `ANDROID_HOME`. Open a new one, or create
-  `android/local.properties` containing `sdk.dir=/Users/<you>/Library/Android/sdk` (gitignored).
-- **"projectDirectory ... does not exist" pointing at an old path**: the project folder was moved
-  and Gradle cached the old paths. Run `rm -rf android/build android/app/build android/.gradle`
-  and build again.
-- **Can't connect to the development server**: run `adb reverse tcp:8081 tcp:8081`, then press
-  **R** twice in the emulator.
 
 ## Rate limits
 A free key allows 25 requests a day and 5 a minute. Every response is saved with a timestamp
