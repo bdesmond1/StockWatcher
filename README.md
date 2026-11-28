@@ -1,97 +1,34 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Stock Watchlist
 
-# Getting Started
+A React Native app for looking up stocks, watching tickers, and making paper trades.
+It uses the [Alpha Vantage](https://www.alphavantage.co) API.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Screens
+- **Search**: looks up tickers with `SYMBOL_SEARCH`
+- **Detail**: shows the current price and daily change (`GLOBAL_QUOTE`) plus a 100-day chart (`TIME_SERIES_DAILY`)
+- **Buy** (modal): takes a share count and saves a paper trade
+- **My Watchlist**: saved tickers and trades, loaded from AsyncStorage
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
+## Project layout
+```
+App.js                      navigation (tabs + stack + modal)
+src/config.js               API key, base URL, cache times
+src/api/alphaVantage.js     every API call goes through the cache + rate-limit handling here
+src/storage/portfolio.js    watchlist + trades in AsyncStorage
+src/screens/                Search, Detail, Buy, Watchlist
+src/components/             PriceChart, ConfirmModal
 ```
 
-## Step 2: Build and run your app
+## Setup
+1. Get a free key at https://www.alphavantage.co/support/#api-key
+2. `cp .env.example .env`, then set `ALPHA_VANTAGE_API_KEY=your_key` (keep `demo` while developing)
+3. `npm install`, then `cd ios && bundle exec pod install && cd ..`
+4. `npm start -- --reset-cache`, then `npm run ios` or `npm run android`
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+After you edit `.env`, restart Metro with `--reset-cache`, or the old value will stick around.
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## Rate limits
+A free key allows 25 requests a day and 5 a minute. Every response is saved with a timestamp
+and reused for 15 minutes (search results for 24 hours). If Alpha Vantage replies with a
+rate-limit message, the app shows the last saved copy. Pull down on a stock page to skip
+the cache and fetch fresh data (this uses API calls).

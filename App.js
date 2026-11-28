@@ -1,92 +1,66 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
+ * Stock Watchlist app
+ *
+ * Navigation layout:
+ *   Root stack
+ *   ├── Tabs
+ *   │   ├── Search      (look up a ticker)
+ *   │   └── Watchlist   (saved tickers + paper trades)
+ *   ├── Detail          (price, daily change, chart) ← gets { symbol }
+ *   └── Buy (modal)     (share-count form)           ← gets { symbol, price }
  *
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import StartScreen from './components/StartScreen';
-import {
-  StatusBar,
-  StyleSheet,
-  useColorScheme,
-  View,
-  Text,
-  Button,
-  TextInput,
-} from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-import { useState } from 'react';
-import HomeScreen from './components/HomeScreen';
-import CreateEditProfile from './components/CreateEditProfile';
+import React from 'react';
+import { StatusBar, Text } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-const ScreenNames = {
-  homeScreen: 'homeScreen',
-  startScreen: 'startScreen',
-  createEditProfileScreen: 'createEditProfileScreen',
-};
+import SearchScreen from './src/screens/SearchScreen';
+import DetailScreen from './src/screens/DetailScreen';
+import BuyScreen from './src/screens/BuyScreen';
+import WatchlistScreen from './src/screens/WatchlistScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-  
-  console.log('Hey there');
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+
+const tabIcon = emoji => () => <Text style={{ fontSize: 20 }}>{emoji}</Text>;
+
+function Tabs() {
+  return (
+    <Tab.Navigator>
+      <Tab.Screen
+        name="Search"
+        component={SearchScreen}
+        options={{ title: 'Search', tabBarIcon: tabIcon('🔍') }}
+      />
+      <Tab.Screen
+        name="Watchlist"
+        component={WatchlistScreen}
+        options={{ title: 'My Watchlist', tabBarIcon: tabIcon('⭐') }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <MainContainer />
+      <StatusBar barStyle="dark-content" />
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
+          <Stack.Screen name="Detail" component={DetailScreen} />
+          <Stack.Screen
+            name="Buy"
+            component={BuyScreen}
+            options={{ presentation: 'modal', headerShown: false }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }
-
-function MainContainer() {
-  const safeAreaInsets = useSafeAreaInsets();
-  const [inputValue, setInputValue] = useState('');
-  const [counter, setCounter] = useState(0);
-  const [currentScreen, setCurrentScreen] = useState('startScreen');
-  const [longitude, setLong] = useState(0.0);
-  const [latitude, setLat] = useState(0.0);
-  const isUserCreated = false;
-
-  const buttonPressed = () => {
-    console.log('Button pressed: ' + counter);
-
-    setCounter(counter + 1);
-  };
-
-  function anotherButtonPressed() {
-    console.log('Another button pressed');
-  }
-
-  return (
-    <View style={styles.container}>
-      {inputValue !== '' && <Text style={styles.text}>{inputValue}</Text>}
-      {currentScreen === ScreenNames.homeScreen ? (
-        <HomeScreen />
-      ) : currentScreen === ScreenNames.startScreen ? (
-        <StartScreen lat={latitude} setLat={setLatitude} long={longitude} setLong={setLongitude}
-        setCurrentScreen={setCurrentScreen}/>
-      ) : (
-        <CreateEditProfile/>
-      )}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-  },
-  text: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: 'red',
-  },
-});
-
-export default App;
-
