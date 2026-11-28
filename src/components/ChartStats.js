@@ -29,7 +29,7 @@ export default function ChartStats({ points }) {
   const ratingColor = RATING_COLORS[signal.rating];
 
   return (
-    <>
+    <View>
       <Text style={styles.label}>Stats</Text>
       <View style={styles.card}>
         <View style={styles.grid}>
@@ -71,19 +71,12 @@ export default function ChartStats({ points }) {
             ⚠️ {c}
           </Text>
         ))}
-
-        <Text style={styles.disclaimer}>
-          Based only on the last {stats.days} days of prices. It doesn't consider
-          earnings, valuation or news, and past prices don't predict future ones.
-          Not financial advice.
-        </Text>
       </View>
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // Matches the original weather app: 16pt label above a #CCCCCC box
   label: { fontSize: 16, marginBottom: 8 },
   card: {
     marginBottom: 20,
@@ -104,5 +97,4 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   reason: { fontSize: 16, marginVertical: 4 },
-  disclaimer: { fontSize: 13, color: colors.muted, marginTop: 12 },
 });
