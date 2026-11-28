@@ -16,6 +16,7 @@ import {
   removeFromWatchlist,
 } from '../storage/portfolio';
 import PriceChart from '../components/PriceChart';
+import ChartStats from '../components/ChartStats';
 import ConfirmModal from '../components/ConfirmModal';
 import { colors, formatMoney, timeAgo } from '../theme';
 
@@ -131,6 +132,8 @@ export default function DetailScreen({ route, navigation }) {
           <PriceChart points={points} />
         )}
       </View>
+
+      {chartError === '' && <ChartStats points={points} />}
 
       <Pressable
         style={[styles.button, watching ? styles.outlineButton : null]}
